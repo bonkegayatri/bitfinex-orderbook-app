@@ -1,5 +1,11 @@
 import React, { useEffect, useCallback, useRef } from 'react';
-import { View, Text, FlatList, StyleSheet } from 'react-native';
+import {
+  View,
+  Text,
+  FlatList,
+  StyleSheet,
+  TouchableOpacity,
+} from 'react-native';
 import { connectOrderBook, disconnectOrderBook } from '../api/websocket';
 import { useDispatch } from 'react-redux';
 import { setOrderBook, setPrecision } from '../redux/slices/orderBookSlice';
@@ -119,7 +125,7 @@ const OrderBookScreen = () => {
       <Text style={styles.title}>Order Book (BTC/USD)</Text>
 
       {/* Toggle */}
-      <View style={styles.toggleContainer}>
+      {/* <View style={styles.toggleContainer}>
         {['dual', 'bids', 'asks'].map(m => (
           <Text
             key={m}
@@ -129,6 +135,26 @@ const OrderBookScreen = () => {
             {m.toUpperCase()}
           </Text>
         ))}
+      </View> */}
+
+      <View style={styles.segmentContainer}>
+        {['dual', 'bids', 'asks'].map(m => {
+          const active = mode === m;
+
+          return (
+            <TouchableOpacity
+              key={m}
+              onPress={() => dispatch(setMode(m))}
+              style={[styles.segmentButton, active && styles.segmentActive]}
+            >
+              <Text
+                style={[styles.segmentText, active && styles.segmentTextActive]}
+              >
+                {m.toUpperCase()}
+              </Text>
+            </TouchableOpacity>
+          );
+        })}
       </View>
 
       <View style={{ flexDirection: 'row', marginBottom: 10 }}>
@@ -151,8 +177,18 @@ const OrderBookScreen = () => {
 
       {/* Header */}
       <View style={styles.header}>
-        <Text style={styles.headerText}>PRICE</Text>
-        <Text style={[styles.headerText, { textAlign: 'right' }]}>AMOUNT</Text>
+        <View style={{ flex: 1 }}>
+          <Text style={styles.headerText}>PRICE</Text>
+          <Text style={styles.subheaderText}>BTC</Text>
+        </View>
+        <View style={{ flex: 1 }}>
+          <Text style={[styles.headerText, { textAlign: 'right' }]}>
+            AMOUNT
+          </Text>
+          <Text style={[styles.subheaderText, { textAlign: 'right' }]}>
+            USD
+          </Text>
+        </View>
       </View>
 
       {mode === 'bids' && (
@@ -237,17 +273,21 @@ const styles = StyleSheet.create({
 
   header: {
     flexDirection: 'row',
-    borderBottomWidth: 1,
-    borderColor: '#30363d',
-    paddingBottom: 6,
-    marginBottom: 8,
+    justifyContent: 'space-between',
+    alignItems: 'center',
+    marginBottom: 10,
+    marginTop: 10,
   },
 
   headerText: {
-    flex: 1,
     color: '#8b949e',
     fontSize: 16,
     fontWeight: 'bold',
+  },
+
+  subheaderText: {
+    color: '#8b949e',
+    fontSize: 16,
   },
 
   spread: {
@@ -255,6 +295,35 @@ const styles = StyleSheet.create({
     color: '#e8eef4',
     fontWeight: 'bold',
     fontSize: 18,
+  },
+  segmentContainer: {
+    flexDirection: 'row',
+    backgroundColor: '#0d1117',
+    borderRadius: 10,
+    padding: 3,
+    alignSelf: 'center',
+    marginBottom: 12,
+  },
+
+  segmentButton: {
+    flex: 1,
+    paddingVertical: 8,
+    alignItems: 'center',
+    borderRadius: 8,
+  },
+
+  segmentActive: {
+    backgroundColor: '#21262d',
+  },
+
+  segmentText: {
+    color: '#8b949e',
+    fontSize: 14,
+    fontWeight: 'bold',
+  },
+
+  segmentTextActive: {
+    color: '#ffffff',
   },
 });
 

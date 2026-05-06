@@ -10,16 +10,18 @@ export const connectOrderBook = (callback: any, precision = 'P0') => {
   socket.onopen = () => {
     console.log('Connected');
 
-    socket?.send(
-      JSON.stringify({
-        event: 'subscribe',
-        channel: 'book',
-        symbol: 'tBTCUSD',
-        prec: precision,
-        freq: 'F0',
-        len: 25,
-      }),
-    );
+    if (socket?.readyState === WebSocket.OPEN) {
+      socket.send(
+        JSON.stringify({
+          event: 'subscribe',
+          channel: 'book',
+          symbol: 'tBTCUSD',
+          prec: precision,
+          freq: 'F0',
+          len: 25,
+        }),
+      );
+    }
   };
 
   socket.onmessage = event => {

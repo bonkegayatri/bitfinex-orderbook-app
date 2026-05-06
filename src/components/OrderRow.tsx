@@ -52,12 +52,12 @@ const styles = StyleSheet.create({
 
   price: {
     width: '50%',
-    fontSize: 16,
+    fontSize: 18,
   },
 
   amount: {
     width: '50%',
-    fontSize: 16,
+    fontSize: 18,
     textAlign: 'right',
     color: '#c9d1d9',
   },
